@@ -3,7 +3,8 @@
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "stylelint.vscode-stylelint",
-        "astro-build.astro-vscode"
+        "astro-build.astro-vscode",
+        "davidanson.vscode-markdownlint"
     ],
     "unwantedRecommendations": []
 }
