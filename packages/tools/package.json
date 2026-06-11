@@ -3,8 +3,8 @@
     "type": "module",
     "scripts": {
         "exportmap": "tsx --preserve-symlinks map/parser/exporter",
-        "map": "yarn exportmap map/data/map.json",
-        "replacer": "tsx --preserve-symlinks map/parser/replacer map/data/map.json"
+        "map": "yarn exportmap",
+        "replacer": "tsx --preserve-symlinks map/parser/replacer"
     },
     "dependencies": {
         "@kaetram/common": "workspace:*",
