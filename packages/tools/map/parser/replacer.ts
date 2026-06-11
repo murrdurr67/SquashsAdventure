@@ -1,6 +1,8 @@
 #!/usr/bin/env -S yarn tsx
 
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import replace from './replace.json';
 
@@ -21,9 +23,11 @@ import type { Layer } from './mapdata';
  * 3766, 3276
  */
 
+const defaultMapPath = fileURLToPath(new URL('../data/map_template.json', import.meta.url));
+
 export default class Replacer {
     /** The map file we are parsing */
-    #map = process.argv[2];
+    #map = process.argv[2] ? path.resolve(process.argv[2]) : defaultMapPath;
 
     private replace: { [key: number]: number } = replace;
 

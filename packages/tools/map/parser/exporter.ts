@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import Parser from './parser';
 
@@ -11,6 +12,7 @@ import type { ProcessedTileset } from '@kaetram/common/types/map';
 
 let resolve = (dir: string): URL => new URL(dir, import.meta.url),
     relative = (dir: string): string => path.relative('../../../', dir),
+    defaultMapPath = fileURLToPath(new URL('../data/map_template.json', import.meta.url)),
     serverDestination = '../../../server/data/map/world.json',
     clientDestination = '../../../client/data/maps/map.json',
     tilesetDirectory = '../../../client/public/img/tilesets/',
@@ -18,7 +20,7 @@ let resolve = (dir: string): URL => new URL(dir, import.meta.url),
 
 export default class Exporter {
     /** The map file we are parsing */
-    #map = process.argv[2];
+    #map = process.argv[2] ? path.resolve(process.argv[2]) : defaultMapPath;
 
     public constructor() {
         // Check that the map file exists.
@@ -100,9 +102,16 @@ export default class Exporter {
                 if (!fs.existsSync(resolve(destination))) fs.mkdirSync(resolve(destination));
             }
 
+            // Normalise the source path from the bundled template map to the real files in the tools data folder.
+            let sourcePath = this.normalizeTilesetPath(tileset.path);
+
             // Copies the tileset from the map directory to the client directory.
-            this.copyTileset(writePath, tileset.path);
+            this.copyTileset(writePath, sourcePath);
         }
+    }
+
+    private normalizeTilesetPath(path: string): string {
+        return path.replace(/^maps\/data\//, '').replace(/^maps\//, '');
     }
 
     /**
